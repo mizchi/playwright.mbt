@@ -67,6 +67,8 @@ async test "dsl helpers" {
 }
 ```
 
+ブラウザの起動には JavaScript バックエンドを使います。ネイティブバックエンドでは、`BrowserType::connect` で起動済みの BiDi サーバーへ接続できます。
+
 ## Playwright 連携（1プロセス共有）
 
 `@playwright/test` 側で `globalSetup` を使うと、ブラウザサーバーを 1 回だけ起動して `wsEndpoint` を複数テストで共有できます。

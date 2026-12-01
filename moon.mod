@@ -22,3 +22,5 @@ description = "Playwright-compatible API built on WebDriver BiDi"
 source = "src/playwright"
 
 preferred_target = "js"
+
+supported_targets = "+native+js"

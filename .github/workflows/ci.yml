@@ -9,6 +9,9 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [js, native]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,9 +26,9 @@ jobs:
         with:
           node-version: 24
       - name: Moon check
-        run: moon check --deny-warn --target js
+        run: moon check --deny-warn --target ${{ matrix.target }}
       - name: Moon test
-        run: moon test --target js
+        run: moon test --target ${{ matrix.target }}
 
   playwright-integration:
     runs-on: ubuntu-24.04
