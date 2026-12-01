@@ -73,7 +73,7 @@ async test "chromium connect and page flow" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   assert_true(browser.is_connected())
   let page = browser.new_page()
   let response = page.goto("https://example.com")
@@ -128,20 +128,22 @@ async test "chromium connect and page flow" {
 
 ///|
 async test "connect over websocket" {
-  let browser = chromium().connect_over_websocket("ws://127.0.0.1:9")
+  let browser = @playwright.chromium().connect_over_websocket(
+    "ws://127.0.0.1:9",
+  )
   inspect(browser.is_connected(), content="true")
 }
 
 ///|
 test "browser type name" {
-  inspect(chromium().name(), content="chromium")
-  inspect(firefox().name(), content="firefox")
-  inspect(webkit().name(), content="webkit")
+  inspect(@playwright.chromium().name(), content="chromium")
+  inspect(@playwright.firefox().name(), content="firefox")
+  inspect(@playwright.webkit().name(), content="webkit")
 }
 
 ///|
 test "headers and bounding box codecs" {
-  let headers = Headers::from_json(
+  let headers = @playwright.Headers::from_json(
     Json::object({
       "content-type": Json::string("text/html"),
       "x-number": Json::number(1.0),
@@ -163,7 +165,7 @@ test "headers and bounding box codecs" {
     "width": Json::number(3.0),
     "height": Json::number(4.0),
   })
-  match BoundingBox::from_json(bbox_json) {
+  match @playwright.BoundingBox::from_json(bbox_json) {
     Some(bbox) => {
       assert_eq(bbox.x, 1.0)
       assert_eq(bbox.y, 2.0)
@@ -172,9 +174,12 @@ test "headers and bounding box codecs" {
     }
     None => assert_true(false)
   }
-  let margin = Margin::new(top=Length::points(1.0), right=Length::css("2px"))
+  let margin = @playwright.Margin::new(
+    top=@playwright.Length::points(1.0),
+    right=@playwright.Length::css("2px"),
+  )
   let _ = margin.to_json()
-  let clip = Clip::new(1.0, 2.0, 3.0, 4.0)
+  let clip = @playwright.Clip::new(1.0, 2.0, 3.0, 4.0)
   let _ = clip.to_json()
 }
 
@@ -189,7 +194,7 @@ async test "locator bounding box" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   match page.locator("div").bounding_box() {
     Some(bbox) => {
@@ -220,12 +225,15 @@ async test "expect locator text matchers" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let locator = page.locator("div")
-  expect(locator).to_have_text("Hello World")
-  expect(locator).to_contain_text("Hello")
-  expect(locator).to_have_text("/Hello\\s+World/", match_mode="regex")
+  @playwright.expect(locator).to_have_text("Hello World")
+  @playwright.expect(locator).to_contain_text("Hello")
+  @playwright.expect(locator).to_have_text(
+    "/Hello\\s+World/",
+    match_mode="regex",
+  )
   let req = @json.parse(sent.val[3]) catch { _ => Json::null() }
   let params = test_get_object_field(req, "params").unwrap_or(Json::object({}))
   match test_get_string_field(params, "expression") {
@@ -256,18 +264,18 @@ async test "expect locator state and page matchers" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let _ = page.goto("https://example.com")
   let locator = page.locator("input")
-  expect(locator).to_be_visible()
-  expect(locator).to_be_enabled()
-  expect(locator).to_be_checked()
-  expect(locator).to_have_value("hello")
-  expect(locator).to_have_attribute("data-id", expected="xyz")
-  expect(locator).to_have_count(0)
-  expect(page).to_have_url("example.com", match_mode="contains")
-  expect(page).to_have_title("My Title")
+  @playwright.expect(locator).to_be_visible()
+  @playwright.expect(locator).to_be_enabled()
+  @playwright.expect(locator).to_be_checked()
+  @playwright.expect(locator).to_have_value("hello")
+  @playwright.expect(locator).to_have_attribute("data-id", expected="xyz")
+  @playwright.expect(locator).to_have_count(0)
+  @playwright.expect(page).to_have_url("example.com", match_mode="contains")
+  @playwright.expect(page).to_have_title("My Title")
 }
 
 ///|
@@ -298,36 +306,44 @@ async test "expect locator class css and focused" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let locator = page.locator("button")
-  expect(locator).to_have_class("btn-primary active")
-  expect(locator).to_have_class("btn-primary", match_mode="contains")
-  expect(locator).to_have_class("/active$/", match_mode="regex")
-  expect(locator).to_have_class("", expected_tokens=["btn-primary", "active"])
-  expect(locator).to_have_class("btn-primary active", match_mode="tokens")
-  expect(locator).to_have_class(
+  @playwright.expect(locator).to_have_class("btn-primary active")
+  @playwright.expect(locator).to_have_class(
+    "btn-primary",
+    match_mode="contains",
+  )
+  @playwright.expect(locator).to_have_class("/active$/", match_mode="regex")
+  @playwright.expect(locator).to_have_class("", expected_tokens=[
+    "btn-primary", "active",
+  ])
+  @playwright.expect(locator).to_have_class(
+    "btn-primary active",
+    match_mode="tokens",
+  )
+  @playwright.expect(locator).to_have_class(
     "",
     expected_list=["/active$/", "btn-primary active"],
     expected_list_tokens=[[], ["btn-primary", "active"]],
   )
-  expect(locator).to_have_css("display", "block")
-  expect(locator).to_have_css("color", "rgb(0, 0, 0)")
-  expect(locator).to_have_css("width", "100", numeric=true)
-  expect(locator).to_have_css("height", "2rem", numeric=true)
-  expect(locator).to_have_css(
+  @playwright.expect(locator).to_have_css("display", "block")
+  @playwright.expect(locator).to_have_css("color", "rgb(0, 0, 0)")
+  @playwright.expect(locator).to_have_css("width", "100", numeric=true)
+  @playwright.expect(locator).to_have_css("height", "2rem", numeric=true)
+  @playwright.expect(locator).to_have_css(
     "margin-left",
     "50%",
     numeric=true,
     viewport_width=200.0,
   )
-  expect(locator).to_have_css(
+  @playwright.expect(locator).to_have_css(
     "left",
     "50vw",
     numeric=true,
     viewport_width=200.0,
   )
-  expect(locator).to_have_css(
+  @playwright.expect(locator).to_have_css(
     "top",
     "25vh",
     numeric=true,
@@ -335,7 +351,7 @@ async test "expect locator class css and focused" {
     tolerance=0.02,
     viewport_height=400.0,
   )
-  expect(locator).to_be_focused()
+  @playwright.expect(locator).to_be_focused()
 }
 
 ///|
@@ -353,7 +369,7 @@ async test "handles and response body" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let handle = page.evaluate_handle("(() => 'ok')()")
   json_inspect(handle.json_value(), content=Json::string("ok"))
@@ -366,12 +382,12 @@ async test "handles and response body" {
       }
     None => assert_true(false)
   }
-  match JSHandle::null().as_element() {
+  match @playwright.JSHandle::null().as_element() {
     Some(_) => assert_true(false)
     None => assert_true(true)
   }
   try page.wait_for_selector("div", strict=true) catch {
-    PlaywrightError::StrictModeViolation(..) => ()
+    @playwright.PlaywrightError::StrictModeViolation(..) => ()
     _ => assert_true(false)
   } noraise {
     _ => assert_true(false)
@@ -444,12 +460,12 @@ async test "handles and response body" {
   )
   let args6 = test_get_array_field(params6, "arguments").unwrap_or([])
   assert_true(args6.length() == 2)
-  let text = ResponseBody::text("hello")
+  let text = @playwright.ResponseBody::text("hello")
   match text.as_text() {
     Some(value) => assert_eq(value, "hello")
     None => assert_true(false)
   }
-  let json_body = ResponseBody::json(
+  let json_body = @playwright.ResponseBody::json(
     Json::object({ "ok": Json::boolean(true) }),
   )
   match json_body.as_json() {
@@ -457,7 +473,7 @@ async test "handles and response body" {
       json_inspect(value, content=Json::object({ "ok": Json::boolean(true) }))
     None => assert_true(false)
   }
-  let bytes_body = ResponseBody::bytes(b"hi")
+  let bytes_body = @playwright.ResponseBody::bytes(b"hi")
   match bytes_body.as_bytes() {
     Some(value) => assert_eq(value.length(), 2)
     None => assert_true(false)
@@ -475,7 +491,7 @@ async test "get_by_text and wait_for_timeout" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let locator = page.get_by_text("Hello")
   locator.click()
@@ -509,7 +525,7 @@ async test "filter has_text and get_by_label" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let locator = page
     .locator("div")
@@ -624,14 +640,16 @@ async test "navigation wait and network events" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let requests : Ref[Array[String]] = { val: [], }
-  let responses : Ref[Array[Int]] = { val: [], }
-  let completed : Ref[Array[Int]] = { val: [], }
-  page.on_request(fn(req : Request) { requests.val.push(req.url()) })
-  page.on_response(fn(resp : Response) { responses.val.push(resp.status()) })
-  page.on_response_completed(fn(resp : Response) {
+  let responses : Ref[Array[Int32]] = { val: [], }
+  let completed : Ref[Array[Int32]] = { val: [], }
+  page.on_request(fn(req : @playwright.Request) { requests.val.push(req.url()) })
+  page.on_response(fn(resp : @playwright.Response) {
+    responses.val.push(resp.status())
+  })
+  page.on_response_completed(fn(resp : @playwright.Response) {
     completed.val.push(resp.status())
   })
   let _ = page.goto("https://example.com/start")
@@ -664,7 +682,7 @@ async test "wait_for_request and wait_for_response" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let _ = page.goto("https://example.com/start")
   match page.wait_for_request("https://example.com/request") {
@@ -680,7 +698,7 @@ async test "wait_for_request and wait_for_response" {
   }
   match
     page.wait_for_response("https://example.com/final", stage="completed", predicate=fn(
-      resp : Response,
+      resp : @playwright.Response,
     ) {
       resp.status() == 204
     }) {
@@ -706,7 +724,7 @@ async test "wait_for_request match modes" {
     ],
   }
   let transport = make_mock_transport(sent, recv_queue)
-  let browser = chromium().connect_with_transport(transport)
+  let browser = @playwright.chromium().connect_with_transport(transport)
   let page = browser.new_page()
   let _ = page.goto("https://example.com/start")
   match page.wait_for_request("example.com/api", match_mode="contains") {
@@ -715,7 +733,7 @@ async test "wait_for_request match modes" {
   }
   match
     page.wait_for_request("https://example.com/api/v1/*", predicate=fn(
-      req : Request,
+      req : @playwright.Request,
     ) {
       req.method_() == "POST"
     }) {

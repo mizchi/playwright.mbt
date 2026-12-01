@@ -2,11 +2,12 @@
 /// Core types and internal state
 
 ///|
+#derive(Eq, @debug.Debug)
 pub enum BrowserKind {
   Chromium
   Firefox
   WebKit
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub impl Show for BrowserKind with fn output(self, logger) {
@@ -52,7 +53,7 @@ pub struct Locator {
 ///|
 pub struct Response {
   url_ : String
-  status_ : Int
+  status_ : Int32
   status_text_ : String
   headers_ : Headers
   from_cache_ : Bool
@@ -138,9 +139,10 @@ pub impl Show for NetworkEvent with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub suberror PlaywrightError {
-  StrictModeViolation(selector~ : String, count~ : Int)
-} derive(Eq, @debug.Debug)
+  StrictModeViolation(selector~ : String, count~ : Int32)
+}
 
 ///|
 pub impl Show for PlaywrightError with fn output(self, logger) {
@@ -159,9 +161,10 @@ pub impl Show for PlaywrightError with fn output(self, logger) {
 /// Structured data types
 
 ///|
+#derive(Eq, @debug.Debug)
 pub struct Headers {
   entries : Array[(String, String)]
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub impl Show for Headers with fn output(self, logger) {
@@ -171,6 +174,7 @@ pub impl Show for Headers with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub struct Cookie {
   name : String
   value : String
@@ -181,7 +185,7 @@ pub struct Cookie {
   http_only : Bool?
   secure : Bool?
   same_site : String?
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub impl Show for Cookie with fn output(self, logger) {
@@ -207,11 +211,12 @@ pub impl Show for Cookie with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub struct SelectOption {
   value : String?
   label : String?
-  index : Int?
-} derive(Eq, @debug.Debug)
+  index : Int32?
+}
 
 ///|
 pub impl Show for SelectOption with fn output(self, logger) {
@@ -225,10 +230,11 @@ pub impl Show for SelectOption with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub enum Length {
   Points(Double)
   Css(String)
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub impl Show for Length with fn output(self, logger) {
@@ -247,12 +253,13 @@ pub impl Show for Length with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub struct Margin {
   top : Length?
   right : Length?
   bottom : Length?
   left : Length?
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub impl Show for Margin with fn output(self, logger) {
@@ -268,12 +275,13 @@ pub impl Show for Margin with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub struct Clip {
   x : Double
   y : Double
   width : Double
   height : Double
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub impl Show for Clip with fn output(self, logger) {
@@ -289,12 +297,13 @@ pub impl Show for Clip with fn output(self, logger) {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub struct BoundingBox {
   x : Double
   y : Double
   width : Double
   height : Double
-} derive(Eq, @debug.Debug)
+}
 
 ///|
 pub impl Show for BoundingBox with fn output(self, logger) {
@@ -442,7 +451,7 @@ pub fn SelectOption::from_value(value : String) -> SelectOption {
 pub fn SelectOption::new(
   value? : String,
   label? : String,
-  index? : Int,
+  index? : Int32,
 ) -> SelectOption {
   { value, label, index, }
 }
@@ -655,7 +664,7 @@ priv struct PageState {
 priv struct LocatorState {
   page : Page
   selector : String
-  index : Int?
+  index : Int32?
   has_text : String?
   has_text_exact : Bool
   has_not_text : String?

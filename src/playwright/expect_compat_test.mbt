@@ -1,7 +1,8 @@
 ///|
+#derive(Eq)
 struct DisplayValue {
-  value : Int
-} derive(Eq)
+  value : Int32
+}
 
 ///|
 impl Show for DisplayValue with fn output(self, logger) {

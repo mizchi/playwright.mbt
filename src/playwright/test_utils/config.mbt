@@ -1,16 +1,16 @@
 ///|
 pub struct TestConfig {
-  retry_times : Int
-  timeout_ms : Int
-  expect_timeout_ms : Int
-  expect_interval_ms : Int
-  slow_timeout_ms : Int
-  shard_index : Int
-  shard_total : Int
+  retry_times : Int32
+  timeout_ms : Int32
+  expect_timeout_ms : Int32
+  expect_interval_ms : Int32
+  slow_timeout_ms : Int32
+  shard_index : Int32
+  shard_total : Int32
 }
 
 ///|
-fn positive_or(value : Int, fallback : Int) -> Int {
+fn positive_or(value : Int32, fallback : Int32) -> Int32 {
   if value <= 0 {
     fallback
   } else {
@@ -19,7 +19,7 @@ fn positive_or(value : Int, fallback : Int) -> Int {
 }
 
 ///|
-fn clamp_retry_times(value : Int) -> Int {
+fn clamp_retry_times(value : Int32) -> Int32 {
   if value <= 1 {
     1
   } else {
@@ -28,7 +28,7 @@ fn clamp_retry_times(value : Int) -> Int {
 }
 
 ///|
-fn normalize_shard_total(shard_total : Int) -> Int {
+fn normalize_shard_total(shard_total : Int32) -> Int32 {
   if shard_total <= 1 {
     1
   } else {
@@ -37,7 +37,7 @@ fn normalize_shard_total(shard_total : Int) -> Int {
 }
 
 ///|
-fn normalize_shard_index(shard_index : Int, shard_total : Int) -> Int {
+fn normalize_shard_index(shard_index : Int32, shard_total : Int32) -> Int32 {
   if shard_index <= 1 {
     1
   } else if shard_index > shard_total {
@@ -94,13 +94,13 @@ pub fn reset_test_config() -> Unit {
 
 ///|
 pub fn configure_test(
-  retry_times? : Int,
-  timeout_ms? : Int,
-  expect_timeout_ms? : Int,
-  expect_interval_ms? : Int,
-  slow_timeout_ms? : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  retry_times? : Int32,
+  timeout_ms? : Int32,
+  expect_timeout_ms? : Int32,
+  expect_interval_ms? : Int32,
+  slow_timeout_ms? : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
 ) -> Unit {
   let base = current_test_config()
   let merged = {

@@ -71,7 +71,7 @@ pub fn BrowserContext::pages(self : BrowserContext) -> Array[Page] {
 /// Set default navigation timeout
 pub fn BrowserContext::set_default_navigation_timeout(
   self : BrowserContext,
-  timeout : Int,
+  timeout : Int32,
 ) -> Unit {
   let _ = self
   let _ = timeout
@@ -81,7 +81,7 @@ pub fn BrowserContext::set_default_navigation_timeout(
 /// Set default timeout
 pub fn BrowserContext::set_default_timeout(
   self : BrowserContext,
-  timeout : Int,
+  timeout : Int32,
 ) -> Unit {
   let _ = self
   let _ = timeout

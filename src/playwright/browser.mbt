@@ -29,7 +29,7 @@ pub fn Browser::close_with_error_callback(
 /// Create new browser context
 pub async fn Browser::new_context(
   self : Browser,
-  viewport? : (Int, Int),
+  viewport? : (Int32, Int32),
   user_agent? : String,
   locale? : String,
   timezone_id? : String,
@@ -83,7 +83,7 @@ pub async fn Browser::new_context(
 /// Create new page (with default context)
 pub async fn Browser::new_page(
   self : Browser,
-  viewport? : (Int, Int),
+  viewport? : (Int32, Int32),
   user_agent? : String,
   locale? : String,
   timezone_id? : String,

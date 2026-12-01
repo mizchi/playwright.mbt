@@ -2,9 +2,9 @@
 async fn main {
   let args = @env.args()
   let browser = @pw.chromium().connect(args[args.length() - 2])
-  defer browser.close()
+  defer @async.protect_from_cancel(async fn() { browser.close() })
   let page = browser.new_page()
-  defer page.close()
+  defer @async.protect_from_cancel(async fn() { page.close() })
   let html =
     #|<div id="content" data-kind="greeting" data-literal="null">Hello <b>world</b></div>
     #|<section id="scope">

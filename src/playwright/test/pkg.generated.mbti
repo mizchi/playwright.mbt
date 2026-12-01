@@ -7,7 +7,7 @@ import {
 }
 
 // Values
-pub fn configure_test(retry_times? : Int, timeout_ms? : Int, expect_timeout_ms? : Int, expect_interval_ms? : Int, slow_timeout_ms? : Int, shard_index? : Int, shard_total? : Int) -> Unit
+pub fn configure_test(retry_times? : Int32, timeout_ms? : Int32, expect_timeout_ms? : Int32, expect_interval_ms? : Int32, slow_timeout_ms? : Int32, shard_index? : Int32, shard_total? : Int32) -> Unit
 
 pub fn current_test_config() -> @test_utils.TestConfig
 
@@ -15,7 +15,7 @@ pub fn default_test_config() -> @test_utils.TestConfig
 
 pub fn[T] expect(T) -> @playwright.Expect[T]
 
-pub fn[T] expect_poll(async () -> T, timeout? : Int, interval? : Int) -> PollExpect[T]
+pub fn[T] expect_poll(async () -> T, timeout? : Int32, interval? : Int32) -> PollExpect[T]
 
 #callsite(autofill(loc))
 pub fn fail(() -> Unit raise, msg? : String, loc~ : SourceLoc) -> Unit raise
@@ -29,19 +29,19 @@ pub fn fixme(() -> Unit raise, msg? : String, loc~ : SourceLoc) -> Unit raise
 #callsite(autofill(loc))
 pub async fn fixme_async(async () -> Unit, msg? : String, loc~ : SourceLoc) -> Unit
 
-pub fn in_shard(item_index~ : Int, item_total~ : Int, shard_index? : Int, shard_total? : Int) -> Bool
+pub fn in_shard(item_index~ : Int32, item_total~ : Int32, shard_index? : Int32, shard_total? : Int32) -> Bool
 
-pub fn[T] poll(async () -> T, timeout? : Int, interval? : Int) -> PollExpect[T]
+pub fn[T] poll(async () -> T, timeout? : Int32, interval? : Int32) -> PollExpect[T]
 
 pub fn reset_test_config() -> Unit
 
-pub async fn[T] retry(times? : Int, async () -> T) -> T
+pub async fn[T] retry(times? : Int32, async () -> T) -> T
 
 pub fn set_test_config(@test_utils.TestConfig) -> Unit
 
-pub fn shard(item_index~ : Int, item_total~ : Int, shard_index? : Int, shard_total? : Int, () -> Unit) -> Unit
+pub fn shard(item_index~ : Int32, item_total~ : Int32, shard_index? : Int32, shard_total? : Int32, () -> Unit) -> Unit
 
-pub async fn shard_async(item_index~ : Int, item_total~ : Int, shard_index? : Int, shard_total? : Int, async () -> Unit) -> Unit
+pub async fn shard_async(item_index~ : Int32, item_total~ : Int32, shard_index? : Int32, shard_total? : Int32, async () -> Unit) -> Unit
 
 pub fn skip(() -> Unit) -> Unit
 
@@ -51,15 +51,15 @@ pub fn skip_if(condition~ : Bool, () -> Unit) -> Unit
 
 pub async fn skip_if_async(condition~ : Bool, async () -> Unit) -> Unit
 
-pub async fn[T] slow(async () -> T, timeout_ms? : Int) -> T
+pub async fn[T] slow(async () -> T, timeout_ms? : Int32) -> T
 
 pub fn[T] step(String, () -> T) -> T
 
 pub async fn[T] step_async(String, async () -> T) -> T
 
-pub async fn[T] timeout(ms? : Int, async () -> T) -> T
+pub async fn[T] timeout(ms? : Int32, async () -> T) -> T
 
-pub async fn to_pass(async () -> Unit, timeout? : Int, interval? : Int) -> Unit
+pub async fn to_pass(async () -> Unit, timeout? : Int32, interval? : Int32) -> Unit
 
 pub fn[T] with_test_config(@test_utils.TestConfig, () -> T raise) -> T raise
 
@@ -70,8 +70,8 @@ pub async fn[T] with_test_config_async(@test_utils.TestConfig, async () -> T) ->
 // Types and methods
 pub struct PollExpect[T] {
   probe : async () -> T
-  timeout_ms : Int
-  interval_ms : Int
+  timeout_ms : Int32
+  interval_ms : Int32
 }
 #callsite(autofill(loc))
 pub async fn[T : Eq + Show] PollExpect::to_be(Self[T], T, msg? : String, loc~ : SourceLoc) -> Unit

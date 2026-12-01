@@ -1,12 +1,12 @@
 ///|
 pub struct PollExpect[T] {
   probe : async () -> T
-  timeout_ms : Int
-  interval_ms : Int
+  timeout_ms : Int32
+  interval_ms : Int32
 }
 
 ///|
-fn normalize_poll_timeout(timeout : Int?) -> Int {
+fn normalize_poll_timeout(timeout : Int32?) -> Int32 {
   match timeout {
     Some(value) => if value <= 0 { 1 } else { value }
     None => 5_000
@@ -14,7 +14,7 @@ fn normalize_poll_timeout(timeout : Int?) -> Int {
 }
 
 ///|
-fn normalize_poll_interval(interval : Int?) -> Int {
+fn normalize_poll_interval(interval : Int32?) -> Int32 {
   match interval {
     Some(value) => if value <= 0 { 1 } else { value }
     None => 50
@@ -24,8 +24,8 @@ fn normalize_poll_interval(interval : Int?) -> Int {
 ///|
 pub fn[T] poll(
   probe : async () -> T,
-  timeout? : Int,
-  interval? : Int,
+  timeout? : Int32,
+  interval? : Int32,
 ) -> PollExpect[T] {
   {
     probe,
@@ -37,8 +37,8 @@ pub fn[T] poll(
 ///|
 pub fn[T] expect_poll(
   probe : async () -> T,
-  timeout? : Int,
-  interval? : Int,
+  timeout? : Int32,
+  interval? : Int32,
 ) -> PollExpect[T] {
   poll(probe, timeout?, interval?)
 }

@@ -1,5 +1,5 @@
 ///|
-fn normalize_timeout_ms(timeout : Int?, fallback : Int) -> Int {
+fn normalize_timeout_ms(timeout : Int32?, fallback : Int32) -> Int32 {
   match timeout {
     Some(value) => if value <= 0 { 1 } else { value }
     None => fallback
@@ -7,7 +7,7 @@ fn normalize_timeout_ms(timeout : Int?, fallback : Int) -> Int {
 }
 
 ///|
-fn resolve_retry_times(times : Int?) -> Int {
+fn resolve_retry_times(times : Int32?) -> Int32 {
   match times {
     Some(value) => clamp_retry_times(value)
     None => current_test_config().retry_times
@@ -15,27 +15,27 @@ fn resolve_retry_times(times : Int?) -> Int {
 }
 
 ///|
-fn resolve_timeout_ms(ms : Int?) -> Int {
+fn resolve_timeout_ms(ms : Int32?) -> Int32 {
   normalize_timeout_ms(ms, current_test_config().timeout_ms)
 }
 
 ///|
-fn resolve_expect_timeout_ms(timeout : Int?) -> Int {
+fn resolve_expect_timeout_ms(timeout : Int32?) -> Int32 {
   normalize_timeout_ms(timeout, current_test_config().expect_timeout_ms)
 }
 
 ///|
-fn resolve_expect_interval_ms(interval : Int?) -> Int {
+fn resolve_expect_interval_ms(interval : Int32?) -> Int32 {
   normalize_timeout_ms(interval, current_test_config().expect_interval_ms)
 }
 
 ///|
-fn resolve_slow_timeout_ms(timeout_ms : Int?) -> Int {
+fn resolve_slow_timeout_ms(timeout_ms : Int32?) -> Int32 {
   normalize_timeout_ms(timeout_ms, current_test_config().slow_timeout_ms)
 }
 
 ///|
-fn resolve_shard_total(shard_total : Int?) -> Int {
+fn resolve_shard_total(shard_total : Int32?) -> Int32 {
   let configured = current_test_config().shard_total
   let raw = match shard_total {
     Some(value) => value
@@ -45,7 +45,7 @@ fn resolve_shard_total(shard_total : Int?) -> Int {
 }
 
 ///|
-fn resolve_shard_index(shard_index : Int?, shard_total : Int) -> Int {
+fn resolve_shard_index(shard_index : Int32?, shard_total : Int32) -> Int32 {
   let configured = current_test_config().shard_index
   let raw = match shard_index {
     Some(value) => value
@@ -60,7 +60,7 @@ fn[T] consume(value : T) -> Unit {
 }
 
 ///|
-async fn sleep_ms(ms : Int) -> Unit {
+async fn sleep_ms(ms : Int32) -> Unit {
   if ms <= 0 {
     return
   }
@@ -69,7 +69,7 @@ async fn sleep_ms(ms : Int) -> Unit {
 }
 
 ///|
-pub async fn[T] retry(times? : Int, run : async () -> T) -> T {
+pub async fn[T] retry(times? : Int32, run : async () -> T) -> T {
   let max_attempts = resolve_retry_times(times)
   for attempt = 1 {
     try run() catch {
@@ -86,7 +86,7 @@ pub async fn[T] retry(times? : Int, run : async () -> T) -> T {
 }
 
 ///|
-pub async fn[T] timeout(ms? : Int, run : async () -> T) -> T {
+pub async fn[T] timeout(ms? : Int32, run : async () -> T) -> T {
   let timeout_ms = resolve_timeout_ms(ms)
   @async.with_timeout(timeout_ms, run)
 }
@@ -94,8 +94,8 @@ pub async fn[T] timeout(ms? : Int, run : async () -> T) -> T {
 ///|
 pub async fn to_pass(
   run : async () -> Unit,
-  timeout? : Int,
-  interval? : Int,
+  timeout? : Int32,
+  interval? : Int32,
 ) -> Unit {
   let timeout_ms = resolve_expect_timeout_ms(timeout)
   let interval_ms = resolve_expect_interval_ms(interval)
@@ -123,7 +123,7 @@ pub async fn to_pass(
 }
 
 ///|
-pub async fn[T] slow(run : async () -> T, timeout_ms? : Int) -> T {
+pub async fn[T] slow(run : async () -> T, timeout_ms? : Int32) -> T {
   let limit_ms = resolve_slow_timeout_ms(timeout_ms)
   timeout(ms=limit_ms, run)
 }
@@ -226,10 +226,10 @@ pub async fn fixme_async(
 
 ///|
 pub fn in_shard(
-  item_index~ : Int,
-  item_total~ : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  item_index~ : Int32,
+  item_total~ : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
 ) -> Bool {
   if item_total <= 0 {
     return false
@@ -246,10 +246,10 @@ pub fn in_shard(
 
 ///|
 pub fn shard(
-  item_index~ : Int,
-  item_total~ : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  item_index~ : Int32,
+  item_total~ : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
   run : () -> Unit,
 ) -> Unit {
   if in_shard(item_index~, item_total~, shard_index?, shard_total?) {
@@ -259,10 +259,10 @@ pub fn shard(
 
 ///|
 pub async fn shard_async(
-  item_index~ : Int,
-  item_total~ : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  item_index~ : Int32,
+  item_total~ : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
   run : async () -> Unit,
 ) -> Unit {
   if in_shard(item_index~, item_total~, shard_index?, shard_total?) {

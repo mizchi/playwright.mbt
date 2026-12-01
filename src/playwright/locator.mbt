@@ -74,7 +74,7 @@ pub fn Locator::last(self : Locator) -> Locator {
 
 ///|
 /// Get nth element (0-indexed)
-pub fn Locator::nth(self : Locator, index : Int) -> Locator {
+pub fn Locator::nth(self : Locator, index : Int32) -> Locator {
   let state = self.state.val
   let new_state : LocatorState = {
     page: state.page,
@@ -206,13 +206,13 @@ pub fn Locator::get_by_test_id(self : Locator, testId : String) -> Locator {
 pub async fn Locator::click(
   self : Locator,
   button? : String,
-  click_count? : Int,
-  delay? : Int,
+  click_count? : Int32,
+  delay? : Int32,
   force? : Bool,
   modifiers? : Array[String],
   no_wait_after? : Bool,
   position? : (Double, Double),
-  timeout? : Int,
+  timeout? : Int32,
   trial? : Bool,
 ) -> Unit {
   consume(
@@ -232,7 +232,7 @@ pub async fn Locator::click(
 /// Double click element
 pub async fn Locator::dblclick(
   self : Locator,
-  timeout? : Int,
+  timeout? : Int32,
   force? : Bool,
 ) -> Unit {
   consume((timeout, force))
@@ -249,7 +249,7 @@ pub async fn Locator::fill(
   value : String,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   // Pass selector and value via callFunction arguments (avoids escaping issues)
@@ -275,7 +275,7 @@ pub async fn Locator::clear(
   self : Locator,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   self.fill("")
@@ -286,9 +286,9 @@ pub async fn Locator::clear(
 pub async fn Locator::type_(
   self : Locator,
   text : String,
-  delay? : Int,
+  delay? : Int32,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((delay, no_wait_after, timeout))
   let expr = "(() => { const el = " +
@@ -304,9 +304,9 @@ pub async fn Locator::type_(
 pub async fn Locator::press(
   self : Locator,
   key : String,
-  delay? : Int,
+  delay? : Int32,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((delay, no_wait_after, timeout))
   let expr = "(() => { const el = " +
@@ -323,7 +323,7 @@ pub async fn Locator::check(
   self : Locator,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   let expr = "(() => { const el = " +
@@ -338,7 +338,7 @@ pub async fn Locator::uncheck(
   self : Locator,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   let expr = "(() => { const el = " +
@@ -354,7 +354,7 @@ pub async fn Locator::set_checked(
   checked : Bool,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   if checked {
@@ -371,7 +371,7 @@ pub async fn Locator::select_option(
   values : Array[SelectOption],
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Array[String] {
   consume((self, values, force, no_wait_after, timeout))
   async_noop()
@@ -385,7 +385,7 @@ pub async fn Locator::hover(
   force? : Bool,
   modifiers? : Array[String],
   position? : (Double, Double),
-  timeout? : Int,
+  timeout? : Int32,
   trial? : Bool,
 ) -> Unit {
   consume((force, modifiers, position, timeout, trial))
@@ -397,7 +397,7 @@ pub async fn Locator::hover(
 
 ///|
 /// Focus element
-pub async fn Locator::focus(self : Locator, timeout? : Int) -> Unit {
+pub async fn Locator::focus(self : Locator, timeout? : Int32) -> Unit {
   consume(timeout)
   let expr = self.element_expression() +
     " && " +
@@ -408,7 +408,7 @@ pub async fn Locator::focus(self : Locator, timeout? : Int) -> Unit {
 
 ///|
 /// Blur element
-pub async fn Locator::blur(self : Locator, timeout? : Int) -> Unit {
+pub async fn Locator::blur(self : Locator, timeout? : Int32) -> Unit {
   consume(timeout)
   let expr = self.element_expression() +
     " && " +
@@ -421,7 +421,7 @@ pub async fn Locator::blur(self : Locator, timeout? : Int) -> Unit {
 /// Scroll element into view
 pub async fn Locator::scroll_into_view_if_needed(
   self : Locator,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume(timeout)
   let expr = self.element_expression() +
@@ -435,7 +435,7 @@ pub async fn Locator::scroll_into_view_if_needed(
 
 ///|
 /// Get inner text
-pub async fn Locator::inner_text(self : Locator, timeout? : Int) -> String {
+pub async fn Locator::inner_text(self : Locator, timeout? : Int32) -> String {
   consume(timeout)
   match self.eval_string(self.element_expression() + "?.innerText") {
     Some(v) => v
@@ -445,7 +445,7 @@ pub async fn Locator::inner_text(self : Locator, timeout? : Int) -> String {
 
 ///|
 /// Get inner HTML
-pub async fn Locator::inner_html(self : Locator, timeout? : Int) -> String {
+pub async fn Locator::inner_html(self : Locator, timeout? : Int32) -> String {
   consume(timeout)
   match self.eval_string(self.element_expression() + "?.innerHTML") {
     Some(v) => v
@@ -455,7 +455,7 @@ pub async fn Locator::inner_html(self : Locator, timeout? : Int) -> String {
 
 ///|
 /// Get text content
-pub async fn Locator::text_content(self : Locator, timeout? : Int) -> String? {
+pub async fn Locator::text_content(self : Locator, timeout? : Int32) -> String? {
   consume(timeout)
   self.eval_string(self.element_expression() + "?.textContent")
 }
@@ -481,7 +481,7 @@ pub async fn Locator::all_inner_texts(self : Locator) -> Array[String] {
 pub async fn Locator::get_attribute(
   self : Locator,
   name : String,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> String? {
   consume(timeout)
   self.eval_string(
@@ -494,7 +494,7 @@ pub async fn Locator::get_attribute(
 
 ///|
 /// Get input value
-pub async fn Locator::input_value(self : Locator, timeout? : Int) -> String {
+pub async fn Locator::input_value(self : Locator, timeout? : Int32) -> String {
   consume(timeout)
   match self.eval_string(self.element_expression() + "?.value") {
     Some(v) => v
@@ -504,7 +504,7 @@ pub async fn Locator::input_value(self : Locator, timeout? : Int) -> String {
 
 ///|
 /// Check if element is visible
-pub async fn Locator::is_visible(self : Locator, timeout? : Int) -> Bool {
+pub async fn Locator::is_visible(self : Locator, timeout? : Int32) -> Bool {
   consume(timeout)
   match self.eval_bool(self.element_expression() + "?.offsetParent !== null") {
     Some(v) => v
@@ -514,7 +514,7 @@ pub async fn Locator::is_visible(self : Locator, timeout? : Int) -> Bool {
 
 ///|
 /// Check if element is hidden
-pub async fn Locator::is_hidden(self : Locator, timeout? : Int) -> Bool {
+pub async fn Locator::is_hidden(self : Locator, timeout? : Int32) -> Bool {
   consume(timeout)
   match self.eval_bool(self.element_expression() + "?.offsetParent === null") {
     Some(v) => v
@@ -524,7 +524,7 @@ pub async fn Locator::is_hidden(self : Locator, timeout? : Int) -> Bool {
 
 ///|
 /// Check if element is enabled
-pub async fn Locator::is_enabled(self : Locator, timeout? : Int) -> Bool {
+pub async fn Locator::is_enabled(self : Locator, timeout? : Int32) -> Bool {
   consume(timeout)
   match self.eval_bool(self.element_expression() + "?.disabled === false") {
     Some(v) => v
@@ -534,7 +534,7 @@ pub async fn Locator::is_enabled(self : Locator, timeout? : Int) -> Bool {
 
 ///|
 /// Check if element is disabled
-pub async fn Locator::is_disabled(self : Locator, timeout? : Int) -> Bool {
+pub async fn Locator::is_disabled(self : Locator, timeout? : Int32) -> Bool {
   consume(timeout)
   match self.eval_bool(self.element_expression() + "?.disabled === true") {
     Some(v) => v
@@ -544,7 +544,7 @@ pub async fn Locator::is_disabled(self : Locator, timeout? : Int) -> Bool {
 
 ///|
 /// Check if element is editable
-pub async fn Locator::is_editable(self : Locator, timeout? : Int) -> Bool {
+pub async fn Locator::is_editable(self : Locator, timeout? : Int32) -> Bool {
   consume(timeout)
   match self.eval_bool(self.element_expression() + "?.readOnly === false") {
     Some(v) => v
@@ -554,7 +554,7 @@ pub async fn Locator::is_editable(self : Locator, timeout? : Int) -> Bool {
 
 ///|
 /// Check if checkbox is checked
-pub async fn Locator::is_checked(self : Locator, timeout? : Int) -> Bool {
+pub async fn Locator::is_checked(self : Locator, timeout? : Int32) -> Bool {
   consume(timeout)
   match self.eval_bool(self.element_expression() + "?.checked === true") {
     Some(v) => v
@@ -564,7 +564,7 @@ pub async fn Locator::is_checked(self : Locator, timeout? : Int) -> Bool {
 
 ///|
 /// Get element count
-pub async fn Locator::count(self : Locator) -> Int {
+pub async fn Locator::count(self : Locator) -> Int32 {
   consume(self)
   async_noop()
   0
@@ -574,7 +574,7 @@ pub async fn Locator::count(self : Locator) -> Int {
 /// Get bounding box
 pub async fn Locator::bounding_box(
   self : Locator,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> BoundingBox? {
   consume(timeout)
   let expr = "(() => { const el = " +
@@ -594,7 +594,7 @@ pub async fn Locator::bounding_box(
 pub async fn Locator::wait_for(
   self : Locator,
   state? : String,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   let page = self.state.val.page
   let selector = self.state.val.selector
@@ -622,9 +622,9 @@ pub async fn Locator::screenshot(
   self : Locator,
   path? : String,
   type_? : String,
-  quality? : Int,
+  quality? : Int32,
   omit_background? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   scale? : String,
 ) -> ResponseBody {
   consume((self, path, type_, quality, omit_background, timeout, scale))
@@ -640,7 +640,7 @@ pub async fn Locator::evaluate(
   self : Locator,
   page_function : String,
   arg? : Json,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Json {
   consume(timeout)
   match arg {

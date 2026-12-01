@@ -21,7 +21,7 @@ pub fn Response::url(self : Response) -> String {
 
 ///|
 /// Get response status
-pub fn Response::status(self : Response) -> Int {
+pub fn Response::status(self : Response) -> Int32 {
   self.status_
 }
 
@@ -238,7 +238,7 @@ pub fn Frame::locator(self : Frame, selector : String) -> Locator {
 pub async fn Frame::goto(
   self : Frame,
   url : String,
-  timeout? : Int,
+  timeout? : Int32,
   wait_until? : String,
 ) -> Response? {
   consume((self, timeout, wait_until))
