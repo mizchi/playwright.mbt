@@ -2,7 +2,6 @@ import {
   "mizchi/playwright/test_utils",
   "mizchi/playwright",
   "mizchi/webdriver/bidi",
-  "moonbitlang/core/abort",
   "moonbitlang/core/env",
   "moonbitlang/core/string",
   "moonbitlang/async",

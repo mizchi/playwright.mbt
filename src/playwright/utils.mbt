@@ -272,7 +272,7 @@ async fn async_noop() -> Unit {
 }
 
 ///|
-async fn sleep_ms(ms : Int) -> Unit {
+async fn sleep_ms(ms : Int32) -> Unit {
   if ms <= 0 {
     return
   }

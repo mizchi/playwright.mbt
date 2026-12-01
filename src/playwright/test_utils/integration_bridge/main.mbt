@@ -1,33 +1,37 @@
 ///|
-fn parse_int_arg(args : Array[String], index : Int, name : String) -> Int {
+fn parse_int_arg(args : Array[String], index : Int32, name : String) -> Int32 {
   match args.get(index) {
     Some(value) =>
-      try @string.parse_int(value.view(), base=10) catch {
-        _ => @abort.abort("invalid int arg: " + name + "=" + value)
+      try @string.parse_int(value, radix=10) catch {
+        _ => abort("invalid int arg: " + name + "=" + value)
       } noraise {
         parsed => parsed
       }
-    None => @abort.abort("missing required arg: " + name)
+    None => abort("missing required arg: " + name)
   }
 }
 
 ///|
 fn ensure(condition : Bool, message : String) -> Unit {
   if !condition {
-    @abort.abort(message)
+    abort(message)
   }
 }
 
 ///|
-fn parse_string_arg(args : Array[String], index : Int, name : String) -> String {
+fn parse_string_arg(
+  args : Array[String],
+  index : Int32,
+  name : String,
+) -> String {
   match args.get(index) {
     Some(value) =>
       if value.length() == 0 {
-        @abort.abort("empty string arg: " + name)
+        abort("empty string arg: " + name)
       } else {
         value
       }
-    None => @abort.abort("missing required arg: " + name)
+    None => abort("missing required arg: " + name)
   }
 }
 
@@ -37,7 +41,7 @@ async fn verify_websocket_endpoint(ws_endpoint : String) -> Unit {
   let result = transport.connect()
   match result {
     Ok(_) => ()
-    Err(_) => @abort.abort("failed to connect websocket endpoint")
+    Err(_) => abort("failed to connect websocket endpoint")
   }
   let _ = transport.close()
 }
@@ -78,9 +82,9 @@ async fn run_integration_bridge() -> Unit {
     shard_index~,
     shard_total~,
   )
-  let attempts : Ref[Int] = { val: 0, }
+  let attempts : Ref[Int32] = { val: 0, }
   let value = try
-    @test_utils.retry(async fn() -> Int {
+    @test_utils.retry(async fn() -> Int32 {
       attempts.val = attempts.val + 1
       if attempts.val < retry_times {
         assert_eq(true, false, msg="retry configured by playwright")
@@ -88,18 +92,18 @@ async fn run_integration_bridge() -> Unit {
       attempts.val
     })
   catch {
-    _ => @abort.abort("retry should eventually succeed")
+    _ => abort("retry should eventually succeed")
   } noraise {
     v => v
   }
   ensure(value == retry_times, "retry does not use configured retry_times")
-  let timeout_value = try @test_utils.timeout(async fn() -> Int { 7 }) catch {
-    _ => @abort.abort("timeout should not fail for immediate callback")
+  let timeout_value = try @test_utils.timeout(async fn() -> Int32 { 7 }) catch {
+    _ => abort("timeout should not fail for immediate callback")
   } noraise {
     v => v
   }
   ensure(timeout_value == 7, "timeout should execute successful callback")
-  let hit : Ref[Int] = { val: 0, }
+  let hit : Ref[Int32] = { val: 0, }
   @test_utils.shard(item_index=0, item_total=2, fn() { hit.val = hit.val + 1 })
   @test_utils.shard(item_index=1, item_total=2, fn() { hit.val = hit.val + 1 })
   let expected_hit = (if @test_utils.in_shard(item_index=0, item_total=2) {
@@ -116,7 +120,7 @@ async fn run_integration_bridge() -> Unit {
   catch {
     _ => ()
   } noraise {
-    _ => @abort.abort("to_pass should fail under configured timeout")
+    _ => abort("to_pass should fail under configured timeout")
   }
   let config = @test_utils.current_test_config()
   ensure(config.retry_times == retry_times, "retry_times mismatch")
@@ -137,14 +141,14 @@ async fn run_integration_bridge() -> Unit {
 #cfg(target="wasm")
 fn main {
   let _ = run_integration_bridge
-  @abort.abort("integration_bridge is not supported on wasm targets")
+  abort("integration_bridge is not supported on wasm targets")
 }
 
 ///|
 #cfg(target="wasm-gc")
 fn main {
   let _ = run_integration_bridge
-  @abort.abort("integration_bridge is not supported on wasm-gc target")
+  abort("integration_bridge is not supported on wasm-gc target")
 }
 
 ///|
@@ -155,12 +159,6 @@ async fn main {
 
 ///|
 #cfg(target="native")
-async fn main {
-  run_integration_bridge()
-}
-
-///|
-#cfg(target="llvm")
 async fn main {
   run_integration_bridge()
 }

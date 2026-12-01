@@ -128,7 +128,7 @@ pub fn[T : Eq + Show] Expect::to_contain_item(
 #callsite(autofill(loc))
 pub fn Expect::to_have_length(
   self : Expect[String],
-  expected : Int,
+  expected : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit raise {
@@ -148,7 +148,7 @@ pub fn Expect::to_have_length(
 #callsite(autofill(loc))
 pub fn[T] Expect::to_have_length_items(
   self : Expect[Array[T]],
-  expected : Int,
+  expected : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit raise {
@@ -167,8 +167,8 @@ pub fn[T] Expect::to_have_length_items(
 ///|
 #callsite(autofill(loc))
 pub fn Expect::to_be_greater_than(
-  self : Expect[Int],
-  expected : Int,
+  self : Expect[Int32],
+  expected : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit raise {
@@ -190,8 +190,8 @@ pub fn Expect::to_be_greater_than(
 ///|
 #callsite(autofill(loc))
 pub fn Expect::to_be_less_than(
-  self : Expect[Int],
-  expected : Int,
+  self : Expect[Int32],
+  expected : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit raise {
@@ -215,7 +215,7 @@ pub fn Expect::to_be_less_than(
 pub fn Expect::to_be_close_to(
   self : Expect[Double],
   expected : Double,
-  precision? : Int,
+  precision? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit raise {
@@ -670,7 +670,7 @@ fn text_matches(
 
 ///|
 async fn[T] wait_for_match(
-  timeout_ms : Int,
+  timeout_ms : Int32,
   poll : async () -> T,
   matches : (T) -> Bool,
   initial : T,
@@ -708,7 +708,7 @@ async fn wait_for_text_match(
   locator : Locator,
   expected : String,
   kind : TextMatchKind,
-  timeout_ms : Int,
+  timeout_ms : Int32,
   match_mode : String?,
   normalize : Bool?,
 ) -> (Bool, String) {
@@ -727,7 +727,7 @@ async fn wait_for_text_match(
 }
 
 ///|
-fn locator_with_index(locator : Locator, index : Int) -> Locator {
+fn locator_with_index(locator : Locator, index : Int32) -> Locator {
   let state = locator.state.val
   let next : LocatorState = {
     page: state.page,
@@ -757,7 +757,7 @@ async fn locator_exists(locator : Locator) -> Bool {
 pub async fn Expect::to_have_text(
   self : Expect[Locator],
   expected : String,
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   normalize? : Bool,
@@ -791,7 +791,7 @@ pub async fn Expect::to_have_text(
 pub async fn Expect::to_contain_text(
   self : Expect[Locator],
   expected : String,
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   normalize? : Bool,
@@ -828,7 +828,7 @@ pub async fn Expect::to_have_class(
   expected_tokens? : Array[String],
   expected_list? : Array[String],
   expected_list_tokens? : Array[Array[String]],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   normalize? : Bool,
@@ -985,7 +985,7 @@ pub async fn Expect::to_have_css(
   self : Expect[Locator],
   name : String,
   expected : String,
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   normalize? : Bool,
@@ -1090,7 +1090,7 @@ pub async fn Expect::to_have_css(
 #callsite(autofill(loc))
 pub async fn Expect::to_be_focused(
   self : Expect[Locator],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1127,7 +1127,7 @@ pub async fn Expect::to_be_focused(
 #callsite(autofill(loc))
 pub async fn Expect::to_be_visible(
   self : Expect[Locator],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1156,7 +1156,7 @@ pub async fn Expect::to_be_visible(
 #callsite(autofill(loc))
 pub async fn Expect::to_be_hidden(
   self : Expect[Locator],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1185,7 +1185,7 @@ pub async fn Expect::to_be_hidden(
 #callsite(autofill(loc))
 pub async fn Expect::to_be_enabled(
   self : Expect[Locator],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1214,7 +1214,7 @@ pub async fn Expect::to_be_enabled(
 #callsite(autofill(loc))
 pub async fn Expect::to_be_disabled(
   self : Expect[Locator],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1243,7 +1243,7 @@ pub async fn Expect::to_be_disabled(
 #callsite(autofill(loc))
 pub async fn Expect::to_be_checked(
   self : Expect[Locator],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1272,7 +1272,7 @@ pub async fn Expect::to_be_checked(
 #callsite(autofill(loc))
 pub async fn Expect::to_be_editable(
   self : Expect[Locator],
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1302,7 +1302,7 @@ pub async fn Expect::to_be_editable(
 pub async fn Expect::to_have_value(
   self : Expect[Locator],
   expected : String,
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   normalize? : Bool,
@@ -1340,7 +1340,7 @@ pub async fn Expect::to_have_attribute(
   self : Expect[Locator],
   name : String,
   expected? : String,
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   normalize? : Bool,
@@ -1410,8 +1410,8 @@ pub async fn Expect::to_have_attribute(
 #callsite(autofill(loc))
 pub async fn Expect::to_have_count(
   self : Expect[Locator],
-  expected : Int,
-  timeout? : Int,
+  expected : Int32,
+  timeout? : Int32,
   msg? : String,
   loc~ : SourceLoc,
 ) -> Unit {
@@ -1422,7 +1422,7 @@ pub async fn Expect::to_have_count(
   let (matched, actual) = wait_for_match(
     timeout_ms,
     async fn() { self.actual.count() },
-    fn(value : Int) { value == expected },
+    fn(value : Int32) { value == expected },
     0,
   )
   if matched {
@@ -1444,7 +1444,7 @@ pub async fn Expect::to_have_count(
 pub async fn Expect::to_have_url(
   self : Expect[Page],
   expected : String,
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   loc~ : SourceLoc,
@@ -1477,7 +1477,7 @@ pub async fn Expect::to_have_url(
 pub async fn Expect::to_have_title(
   self : Expect[Page],
   expected : String,
-  timeout? : Int,
+  timeout? : Int32,
   msg? : String,
   match_mode? : String,
   normalize? : Bool,

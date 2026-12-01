@@ -20,13 +20,13 @@ pub fn reset_test_config() -> Unit {
 
 ///|
 pub fn configure_test(
-  retry_times? : Int,
-  timeout_ms? : Int,
-  expect_timeout_ms? : Int,
-  expect_interval_ms? : Int,
-  slow_timeout_ms? : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  retry_times? : Int32,
+  timeout_ms? : Int32,
+  expect_timeout_ms? : Int32,
+  expect_interval_ms? : Int32,
+  slow_timeout_ms? : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
 ) -> Unit {
   @test_utils.configure_test(
     retry_times?,
@@ -56,26 +56,26 @@ pub async fn[T] with_test_config_async(
 }
 
 ///|
-pub async fn[T] retry(times? : Int, run : async () -> T) -> T {
+pub async fn[T] retry(times? : Int32, run : async () -> T) -> T {
   @test_utils.retry(times?, run)
 }
 
 ///|
-pub async fn[T] timeout(ms? : Int, run : async () -> T) -> T {
+pub async fn[T] timeout(ms? : Int32, run : async () -> T) -> T {
   @test_utils.timeout(ms?, run)
 }
 
 ///|
 pub async fn to_pass(
   run : async () -> Unit,
-  timeout? : Int,
-  interval? : Int,
+  timeout? : Int32,
+  interval? : Int32,
 ) -> Unit {
   @test_utils.to_pass(run, timeout?, interval?)
 }
 
 ///|
-pub async fn[T] slow(run : async () -> T, timeout_ms? : Int) -> T {
+pub async fn[T] slow(run : async () -> T, timeout_ms? : Int32) -> T {
   @test_utils.slow(run, timeout_ms?)
 }
 
@@ -151,20 +151,20 @@ pub async fn fixme_async(
 
 ///|
 pub fn in_shard(
-  item_index~ : Int,
-  item_total~ : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  item_index~ : Int32,
+  item_total~ : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
 ) -> Bool {
   @test_utils.in_shard(item_index~, item_total~, shard_index?, shard_total?)
 }
 
 ///|
 pub fn shard(
-  item_index~ : Int,
-  item_total~ : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  item_index~ : Int32,
+  item_total~ : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
   run : () -> Unit,
 ) -> Unit {
   @test_utils.shard(item_index~, item_total~, shard_index?, shard_total?, run)
@@ -172,10 +172,10 @@ pub fn shard(
 
 ///|
 pub async fn shard_async(
-  item_index~ : Int,
-  item_total~ : Int,
-  shard_index? : Int,
-  shard_total? : Int,
+  item_index~ : Int32,
+  item_total~ : Int32,
+  shard_index? : Int32,
+  shard_total? : Int32,
   run : async () -> Unit,
 ) -> Unit {
   @test_utils.shard_async(

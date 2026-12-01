@@ -7,7 +7,7 @@
 pub async fn Page::goto(
   self : Page,
   url : String,
-  timeout? : Int,
+  timeout? : Int32,
   wait_until? : String,
   referer? : String,
 ) -> Response? {
@@ -46,7 +46,7 @@ pub async fn Page::goto(
 /// Reload page
 pub async fn Page::reload(
   self : Page,
-  timeout? : Int,
+  timeout? : Int32,
   wait_until? : String,
 ) -> Response? {
   consume((timeout, wait_until))
@@ -61,7 +61,7 @@ pub async fn Page::reload(
 /// Go back in history
 pub async fn Page::go_back(
   self : Page,
-  timeout? : Int,
+  timeout? : Int32,
   wait_until? : String,
 ) -> Response? {
   consume((timeout, wait_until))
@@ -73,7 +73,7 @@ pub async fn Page::go_back(
 /// Go forward in history
 pub async fn Page::go_forward(
   self : Page,
-  timeout? : Int,
+  timeout? : Int32,
   wait_until? : String,
 ) -> Response? {
   consume((timeout, wait_until))
@@ -110,7 +110,7 @@ pub async fn Page::content(self : Page) -> String {
 pub async fn Page::set_content(
   self : Page,
   html : String,
-  timeout? : Int,
+  timeout? : Int32,
   wait_until? : String,
 ) -> Unit {
   consume((timeout, wait_until))
@@ -331,13 +331,13 @@ pub async fn Page::click(
   self : Page,
   selector : String,
   button? : String,
-  click_count? : Int,
-  delay? : Int,
+  click_count? : Int32,
+  delay? : Int32,
   force? : Bool,
   modifiers? : Array[String],
   no_wait_after? : Bool,
   position? : (Double, Double),
-  timeout? : Int,
+  timeout? : Int32,
   trial? : Bool,
 ) -> Unit {
   consume(
@@ -355,7 +355,7 @@ pub async fn Page::click(
 pub async fn Page::dblclick(
   self : Page,
   selector : String,
-  timeout? : Int,
+  timeout? : Int32,
   force? : Bool,
 ) -> Unit {
   consume((timeout, force))
@@ -371,7 +371,7 @@ pub async fn Page::fill(
   value : String,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   let locator = self.locator(selector)
@@ -384,9 +384,9 @@ pub async fn Page::type_(
   self : Page,
   selector : String,
   text : String,
-  delay? : Int,
+  delay? : Int32,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((delay, no_wait_after, timeout))
   let locator = self.locator(selector)
@@ -399,9 +399,9 @@ pub async fn Page::press(
   self : Page,
   selector : String,
   key : String,
-  delay? : Int,
+  delay? : Int32,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((delay, no_wait_after, timeout))
   let locator = self.locator(selector)
@@ -415,7 +415,7 @@ pub async fn Page::check(
   selector : String,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   let locator = self.locator(selector)
@@ -429,7 +429,7 @@ pub async fn Page::uncheck(
   selector : String,
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume((force, no_wait_after, timeout))
   let locator = self.locator(selector)
@@ -444,7 +444,7 @@ pub async fn Page::select_option(
   values : Array[SelectOption],
   force? : Bool,
   no_wait_after? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Array[String] {
   consume((self, selector, values, force, no_wait_after, timeout))
   async_noop()
@@ -459,7 +459,7 @@ pub async fn Page::hover(
   force? : Bool,
   modifiers? : Array[String],
   position? : (Double, Double),
-  timeout? : Int,
+  timeout? : Int32,
   trial? : Bool,
 ) -> Unit {
   consume((force, modifiers, position, timeout, trial))
@@ -472,7 +472,7 @@ pub async fn Page::hover(
 pub async fn Page::focus(
   self : Page,
   selector : String,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   consume(timeout)
   let locator = self.locator(selector)
@@ -485,7 +485,7 @@ pub async fn Page::wait_for_selector(
   self : Page,
   selector : String,
   state? : String,
-  timeout? : Int,
+  timeout? : Int32,
   strict? : Bool,
 ) -> ElementHandle? {
   let strict_mode = match strict {
@@ -567,7 +567,7 @@ pub async fn Page::wait_for_selector(
 pub async fn Page::wait_for_load_state(
   self : Page,
   state? : String,
-  timeout? : Int,
+  timeout? : Int32,
 ) -> Unit {
   let desired = match state {
     Some("domcontentloaded") => "domcontentloaded"
@@ -598,7 +598,7 @@ pub async fn Page::wait_for_load_state(
 /// Wait for navigation
 pub async fn Page::wait_for_navigation(
   self : Page,
-  timeout? : Int,
+  timeout? : Int32,
   url? : String,
   wait_until? : String,
 ) -> Response? {
@@ -654,7 +654,7 @@ pub async fn Page::wait_for_navigation(
 pub async fn Page::wait_for_url(
   self : Page,
   url : String,
-  timeout? : Int,
+  timeout? : Int32,
   wait_until? : String,
 ) -> Unit {
   consume(wait_until)
@@ -701,7 +701,7 @@ pub async fn Page::wait_for_url(
 pub async fn Page::wait_for_request(
   self : Page,
   url : String,
-  timeout? : Int,
+  timeout? : Int32,
   match_mode? : String,
   predicate? : (Request) -> Bool,
 ) -> Request? {
@@ -741,7 +741,7 @@ pub async fn Page::wait_for_request(
 pub async fn Page::wait_for_response(
   self : Page,
   url : String,
-  timeout? : Int,
+  timeout? : Int32,
   match_mode? : String,
   stage? : String,
   predicate? : (Response) -> Bool,
@@ -785,7 +785,7 @@ pub async fn Page::wait_for_response(
 
 ///|
 /// Wait for timeout
-pub async fn Page::wait_for_timeout(self : Page, timeout : Int) -> Unit {
+pub async fn Page::wait_for_timeout(self : Page, timeout : Int32) -> Unit {
   consume(self)
   sleep_ms(timeout)
 }
@@ -796,8 +796,8 @@ pub async fn Page::wait_for_function(
   self : Page,
   page_function : String,
   arg? : Json,
-  polling? : Int,
-  timeout? : Int,
+  polling? : Int32,
+  timeout? : Int32,
 ) -> Json {
   consume((polling, timeout))
   match arg {
@@ -867,11 +867,11 @@ pub async fn Page::screenshot(
   self : Page,
   path? : String,
   type_? : String,
-  quality? : Int,
+  quality? : Int32,
   full_page? : Bool,
   clip? : Clip,
   omit_background? : Bool,
-  timeout? : Int,
+  timeout? : Int32,
   scale? : String,
 ) -> ResponseBody {
   consume(
@@ -957,7 +957,10 @@ pub async fn Page::fill_input(
 /// Ensure Luna island hydration is complete.
 /// Calls __LUNA_SCAN__ if available, then waits for the specified timeout.
 /// Use after goto() when testing hydrated islands.
-pub async fn Page::ensure_hydration(self : Page, timeout? : Int = 5000) -> Unit {
+pub async fn Page::ensure_hydration(
+  self : Page,
+  timeout~ : Int32 = 5000,
+) -> Unit {
   self.wait_for_timeout(timeout)
   let _ = self.evaluate(
     "() => { if (window.__LUNA_SCAN__) window.__LUNA_SCAN__(); }",
@@ -971,7 +974,7 @@ pub async fn Page::ensure_hydration(self : Page, timeout? : Int = 5000) -> Unit 
 pub async fn Page::wait_for_content(
   self : Page,
   text : String,
-  timeout? : Int = 10000,
+  timeout~ : Int32 = 10000,
 ) -> Bool {
   let start = @async.now()
   for ;; {
@@ -1027,10 +1030,10 @@ pub async fn Page::shadow_text(
 pub async fn Page::fetch_text(
   self : Page,
   url : String,
-  http_method? : String = "GET",
+  http_method~ : String = "GET",
   body? : String,
   headers? : Array[(String, String)],
-) -> (Int, String) {
+) -> (Int32, String) {
   let body_js = match body {
     Some(b) => js_string_literal(b)
     None => "undefined"
@@ -1082,10 +1085,10 @@ pub async fn Page::fetch_text(
 pub async fn Page::fetch_json(
   self : Page,
   url : String,
-  http_method? : String = "GET",
+  http_method~ : String = "GET",
   body? : String,
   headers? : Array[(String, String)],
-) -> (Int, Json) {
+) -> (Int32, Json) {
   let (status, text) = self.fetch_text(url, http_method~, body?, headers?)
   let json = @json.parse(text) catch { _ => Json::null() }
   (status, json)
@@ -1130,8 +1133,8 @@ pub async fn Page::bring_to_front(self : Page) -> Unit {
 /// Set viewport size
 pub async fn Page::set_viewport_size(
   self : Page,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> Unit {
   consume((self, width, height))
   async_noop()
@@ -1139,7 +1142,7 @@ pub async fn Page::set_viewport_size(
 
 ///|
 /// Get viewport size
-pub fn Page::viewport_size(self : Page) -> (Int, Int)? {
+pub fn Page::viewport_size(self : Page) -> (Int32, Int32)? {
   consume(self)
   None
 }
@@ -1194,13 +1197,16 @@ pub async fn Page::expose_function(
 
 ///|
 /// Set default navigation timeout
-pub fn Page::set_default_navigation_timeout(self : Page, timeout : Int) -> Unit {
+pub fn Page::set_default_navigation_timeout(
+  self : Page,
+  timeout : Int32,
+) -> Unit {
   consume((self, timeout))
 }
 
 ///|
 /// Set default timeout
-pub fn Page::set_default_timeout(self : Page, timeout : Int) -> Unit {
+pub fn Page::set_default_timeout(self : Page, timeout : Int32) -> Unit {
   consume((self, timeout))
 }
 

@@ -87,8 +87,8 @@ pub async fn BrowserType::launch(
   handle_sighup? : Bool,
   handle_sigint? : Bool,
   handle_sigterm? : Bool,
-  slow_mo? : Int,
-  timeout? : Int,
+  slow_mo? : Int32,
+  timeout? : Int32,
 ) -> Browser {
   consume(
     (
@@ -117,8 +117,8 @@ pub async fn BrowserType::launch_persistent_context(
   headless? : Bool,
   args? : Array[String],
   channel? : String,
-  slow_mo? : Int,
-  timeout? : Int,
+  slow_mo? : Int32,
+  timeout? : Int32,
 ) -> BrowserContext {
   let _ = user_data_dir
   let _ = headless
