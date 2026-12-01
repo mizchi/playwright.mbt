@@ -55,6 +55,17 @@ jobs:
       - name: Install Playwright Chromium
         working-directory: test/integration
         run: pnpm exec playwright install chromium
+      - name: Allow the pinned Chromium to create its Linux sandbox
+        working-directory: test/integration
+        run: |
+          chrome=$(node -p 'require("@playwright/test").chromium.executablePath()')
+          test -x "$chrome"
+          sudo apparmor_parser -r <<PROFILE
+          abi <abi/4.0>,
+          profile playwright-chromium "$chrome" flags=(unconfined) {
+            userns,
+          }
+          PROFILE
       - name: Run Playwright integration test
         working-directory: test/integration
         run: pnpm test
